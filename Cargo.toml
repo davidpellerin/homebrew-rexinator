@@ -1,0 +1,11 @@
+[package]
+name = "rexinator"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+serde_yaml = "0.9"
+
+[profile.release]
+strip = true
+lto = true

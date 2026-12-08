@@ -1,0 +1,14 @@
+# One window, three side-by-side panes of equal width (same as three.sh).
+name: three
+root: ~/
+
+windows:
+  - main:
+      layout: even-horizontal
+      panes:
+        - left:
+          - echo left
+        - middle:
+          - echo middle
+        - right:
+          - echo right

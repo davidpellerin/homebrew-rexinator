@@ -1,0 +1,103 @@
+# Fixture covering tmuxinator's five preset layouts and its window shorthands.
+# Modeled on tmuxinator's own sample.yml. Every pane echoes where it should
+# be, so a wrong layout is easy to spot by eye.
+#
+# Run: rexinator examples/layouts.yml
+
+name: layouts
+root: ~/
+
+# Typed into every pane before the pane's own commands (tmuxinator `pre_window`).
+pre_window: echo "pre_window ran"
+
+# Which window to focus when done, by name or index (tmuxinator `startup_window`).
+startup_window: main-vertical
+
+windows:
+  # +-------+-------+-------+
+  # |   a   |   b   |   c   |
+  # +-------+-------+-------+
+  - even-horizontal:
+      layout: even-horizontal
+      panes:
+        - echo "a - left third"
+        - echo "b - middle third"
+        - echo "c - right third"
+
+  # +-----------------------+
+  # |           a           |
+  # +-----------------------+
+  # |           b           |
+  # +-----------------------+
+  # |           c           |
+  # +-----------------------+
+  - even-vertical:
+      layout: even-vertical
+      panes:
+        - echo "a - top third"
+        - echo "b - middle third"
+        - echo "c - bottom third"
+
+  # One large pane on the left, the rest stacked on the right.
+  # +-----------+-----------+
+  # |           |     b     |
+  # |   editor  +-----------+
+  # |           |     c     |
+  # +-----------+-----------+
+  - main-vertical:
+      layout: main-vertical
+      panes:
+        - editor:
+            - echo "editor - main pane, left"
+        - echo "b - right, top"
+        - echo "c - right, bottom"
+
+  # One large pane on top, the rest side by side below.
+  # +-----------------------+
+  # |         editor        |
+  # +-----------+-----------+
+  # |     b     |     c     |
+  # +-----------+-----------+
+  - main-horizontal:
+      layout: main-horizontal
+      panes:
+        - editor:
+            - echo "editor - main pane, top"
+        - echo "b - bottom, left"
+        - echo "c - bottom, right"
+
+  # Grid, filled row by row.
+  # +-----------+-----------+
+  # |     a     |     b     |
+  # +-----------+-----------+
+  # |     c     |     d     |
+  # +-----------+-----------+
+  - tiled:
+      layout: tiled
+      panes:
+        - echo "a - top left"
+        - echo "b - top right"
+        - echo "c - bottom left"
+        - echo "d - bottom right"
+
+  # Window-level root overrides the project root, and a pane may run
+  # several commands in order.
+  - root-override:
+      root: /tmp
+      panes:
+        - multi:
+            - echo "expect cwd /tmp:"
+            - pwd
+            - echo "second command ran"
+
+  # Shorthand: a window whose value is a single command has one pane.
+  - shorthand-string: echo "one pane, one command"
+
+  # Shorthand: a window whose value is a list has ONE pane that runs each
+  # item in order (as in tmuxinator; panes need the `panes:` key).
+  - shorthand-list:
+      - echo "first command"
+      - echo "second command, same pane"
+
+  # A window with no commands at all: one empty shell.
+  - empty:
