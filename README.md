@@ -7,8 +7,11 @@ commands are typed into its shell.
 
 ## Install
 
+Apple Silicon Macs only.
+
 ```sh
 brew tap davidpellerin/rexinator
+brew trust --formula davidpellerin/rexinator/rexinator
 brew install rexinator
 ```
 
