@@ -22,7 +22,7 @@ uninstall: ## Remove rexinator from PREFIX
 	rm -f $(PREFIX)/bin/rexinator
 
 sha: ## Print sha256 of the v$(VERSION) release tarballs (for Formula/rexinator.rb)
-	@for t in aarch64-apple-darwin x86_64-apple-darwin; do \
+	@for t in aarch64-apple-darwin; do \
 	  printf '%s  ' $$t; \
 	  curl -fsSL https://github.com/$(REPO)/releases/download/v$(VERSION)/rexinator-$$t.tar.gz | shasum -a 256 | cut -d' ' -f1; \
 	done

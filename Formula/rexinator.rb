@@ -1,21 +1,13 @@
 class Rexinator < Formula
   desc "Rebuild tmuxinator-style YAML layouts in the Rex terminal"
   homepage "https://github.com/davidpellerin/homebrew-rexinator"
+  url "https://github.com/davidpellerin/homebrew-rexinator/releases/download/v1.0.0/rexinator-aarch64-apple-darwin.tar.gz"
   version "1.0.0"
+  sha256 "6654a31d8f0fadba0b74840196f96deb02e612cc8f3f0439b3630280357166c9"
   license "MIT"
 
+  depends_on arch: :arm64
   depends_on :macos
-
-  on_macos do
-    on_arm do
-      url "https://github.com/davidpellerin/homebrew-rexinator/releases/download/v1.0.0/rexinator-aarch64-apple-darwin.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-    on_intel do
-      url "https://github.com/davidpellerin/homebrew-rexinator/releases/download/v1.0.0/rexinator-x86_64-apple-darwin.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-  end
 
   def install
     bin.install "rexinator"

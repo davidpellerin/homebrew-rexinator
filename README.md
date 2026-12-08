@@ -49,6 +49,6 @@ More examples are in [`examples/`](examples/) (installed to
 
 1. Bump `version` in `Cargo.toml`, run `cargo build` to refresh `Cargo.lock`.
 2. Tag and push: `git tag v1.2.3 && git push origin v1.2.3`. The release
-   workflow builds both macOS targets and attaches the tarballs.
+   workflow builds the Apple Silicon binary and attaches the tarballs.
 3. `make sha`, then update `version`, the URLs and `sha256`s in
    `Formula/rexinator.rb`, and push.
